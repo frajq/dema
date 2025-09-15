@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="super_puper_demoModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Material_type">
+    <Key>
+      <PropertyRef Name="Material_type_Id" />
+    </Key>
+    <Property Name="Material_type_Id" Type="Int64" Nullable="false" />
+    <Property Name="Percentage_of_material_defects" Type="String" MaxLength="53" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Product_type" Relationship="Self.FK_Product_type_Material_type" FromRole="Material_type" ToRole="Product_type" />
+  </EntityType>
+  <EntityType Name="Partner_products_request">
+    <Key>
+      <PropertyRef Name="request_Id" />
+    </Key>
+    <Property Name="request_Id" Type="Int64" Nullable="false" />
+    <Property Name="Products_Id" Type="Int64" Nullable="false" />
+    <Property Name="Partner_Id" Type="Int64" Nullable="false" />
+    <Property Name="ProductAmount" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Partners" Relationship="Self.FK_Partner_products_request_Partners" FromRole="Partner_products_request" ToRole="Partners" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Partner_products_request_Products" FromRole="Partner_products_request" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="Partners">
+    <Key>
+      <PropertyRef Name="Partner_INN" />
+    </Key>
+    <Property Name="Partner_INN" Type="Int64" Nullable="false" />
+    <Property Name="Partner_name" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Partner_Type" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Director" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Partner_Email" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Partner_s_phone_number" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Legal_address_of_the_partner" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <Property Name="Rating" Type="String" MaxLength="250" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Partner_products_request" Relationship="Self.FK_Partner_products_request_Partners" FromRole="Partners" ToRole="Partner_products_request" />
+  </EntityType>
+  <EntityType Name="Product_type">
+    <Key>
+      <PropertyRef Name="Product_type_Id" />
+    </Key>
+    <Property Name="Product_type_Id" Type="Int64" Nullable="false" />
+    <Property Name="material_type" Type="Int64" Nullable="false" />
+    <Property Name="Product_type1" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="Product_Type_Coefficient" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Material_type1" Relationship="Self.FK_Product_type_Material_type" FromRole="Product_type" ToRole="Material_type" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Product_type" FromRole="Product_type" ToRole="Products" />
+  </EntityType>
+  <EntityType Name="Products">
+    <Key>
+      <PropertyRef Name="Products_Id" />
+    </Key>
+    <Property Name="Products_Id" Type="Int64" Nullable="false" />
+    <Property Name="Product_type_id" Type="Int64" />
+    <Property Name="Product_Name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="Article" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="Minimum_cost_for_a_partner" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Partner_products_request" Relationship="Self.FK_Partner_products_request_Products" FromRole="Products" ToRole="Partner_products_request" />
+    <NavigationProperty Name="Product_type" Relationship="Self.FK_Products_Product_type" FromRole="Products" ToRole="Product_type" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <Association Name="FK_Product_type_Material_type">
+    <End Role="Material_type" Type="Self.Material_type" Multiplicity="1" />
+    <End Role="Product_type" Type="Self.Product_type" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Material_type">
+        <PropertyRef Name="Material_type_Id" />
+      </Principal>
+      <Dependent Role="Product_type">
+        <PropertyRef Name="material_type" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Partner_products_request_Partners">
+    <End Role="Partners" Type="Self.Partners" Multiplicity="1" />
+    <End Role="Partner_products_request" Type="Self.Partner_products_request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Partners">
+        <PropertyRef Name="Partner_INN" />
+      </Principal>
+      <Dependent Role="Partner_products_request">
+        <PropertyRef Name="Partner_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Partner_products_request_Products">
+    <End Role="Products" Type="Self.Products" Multiplicity="1" />
+    <End Role="Partner_products_request" Type="Self.Partner_products_request" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Products">
+        <PropertyRef Name="Products_Id" />
+      </Principal>
+      <Dependent Role="Partner_products_request">
+        <PropertyRef Name="Products_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Product_type">
+    <End Role="Product_type" Type="Self.Product_type" Multiplicity="0..1" />
+    <End Role="Products" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product_type">
+        <PropertyRef Name="Product_type_Id" />
+      </Principal>
+      <Dependent Role="Products">
+        <PropertyRef Name="Product_type_id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="super_puper_demoEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Material_type" EntityType="Self.Material_type" />
+    <EntitySet Name="Partner_products_request" EntityType="Self.Partner_products_request" />
+    <EntitySet Name="Partners" EntityType="Self.Partners" />
+    <EntitySet Name="Product_type" EntityType="Self.Product_type" />
+    <EntitySet Name="Products" EntityType="Self.Products" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <AssociationSet Name="FK_Product_type_Material_type" Association="Self.FK_Product_type_Material_type">
+      <End Role="Material_type" EntitySet="Material_type" />
+      <End Role="Product_type" EntitySet="Product_type" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Partner_products_request_Partners" Association="Self.FK_Partner_products_request_Partners">
+      <End Role="Partners" EntitySet="Partners" />
+      <End Role="Partner_products_request" EntitySet="Partner_products_request" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Partner_products_request_Products" Association="Self.FK_Partner_products_request_Products">
+      <End Role="Products" EntitySet="Products" />
+      <End Role="Partner_products_request" EntitySet="Partner_products_request" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Products_Product_type" Association="Self.FK_Products_Product_type">
+      <End Role="Product_type" EntitySet="Product_type" />
+      <End Role="Products" EntitySet="Products" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
